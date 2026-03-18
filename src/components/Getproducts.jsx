@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import Loader from './Loader';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const Getproducts = () => {
 
   const[products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
   const[error, setError] = useState();
+
+  // declare the navigate hook
+  const navigate = useNavigate()
+
   // insert of the image url to display image
   const img_url = "https://kbenkamotho.alwaysdata.net/static/images/"
   
@@ -63,11 +68,13 @@ const Getproducts = () => {
            className='product_image mt-3'/>
 
           <div className="card-body">
-            <h5 className='text-primary'> product name</h5>
+            <h5 className='text-primary'> {product.product_name}</h5>
 
-            <p className="text-dark"> the description will appear here</p>
+            <p className="text-dark"> {product.product_description.slice(0,100)}</p>
 
-            <h4 className="text-danger">Ksh 500</h4>
+            <h4 className="text-danger">Ksh {product.product_cost}</h4>
+
+            <button className="btn btn-outline-info" onClick={() => navigate("/makepayments", {state : {product}})}>purchase Now</button>
           </div>
         </div>
       </div>
