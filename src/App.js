@@ -19,7 +19,7 @@ function App() {
           <Route path='/' element = {<Getproducts/>}/>
           <Route path='/signup' element = {<Signup/>}/>
           <Route path='/signin' element = {<Signin/>}/>
-          <Route path='/' element = {<Addproducts/>}/>
+          <Route path='/addproducts' element = {<Addproducts/>}/>
           <Route path='*' element = {<Notfound/>}/>
         </Routes>
       </div>

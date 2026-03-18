@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Signup = () => {
   // intialise the hooks
@@ -13,6 +13,9 @@ const Signup = () => {
   const[loading, setLoading] = useState("");
   const[succes, setSuccess] = useState("");
   const[error, setError] = useState("");
+
+  // cons for navigation to another component
+  const navigate = useNavigate();
 
   //  below is a function to handle a submit action
   const handleSubmit = async (e) =>{
@@ -33,13 +36,14 @@ const Signup = () => {
       formdata.append("password", password);
 
       // using axios we can use  method post
-      const response = await axios.post("https://btigar .alwaysdata.net/api/signup",formdata)
+      const response = await axios.post("https://btigar.alwaysdata.net/api/signup",formdata)
 
       // setback the loading to default
       setLoading("");
 
       //incase everything goes well update hook with the message
       setSuccess(response.data.message)
+      navigate("/signin")
 
       // clear hooks
       setUsername("");
@@ -57,7 +61,6 @@ const Signup = () => {
 
 
   }
-
 
 
   return (
